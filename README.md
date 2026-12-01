@@ -82,7 +82,7 @@ The other `ubuntu-*.sh` scripts are the same kind of one-off install. Read a scr
 
 ### Ubuntu
 
-- `ubuntu-grok-build.sh` — Grok Build desktop app from the apt repo at `downloads.cursor.com`. The package name is `cursor`.
+- `ubuntu-grok-build.sh` — Grok Build desktop app from the apt repo at `downloads.cursor.com`. The package name is `cursor`. Re-runs clean conflicting apt sources/keyrings so they match the vendor `.deb`.
 - `ubuntu-grok-build-agent.sh` — Grok Build CLI from `https://x.ai/cli/unified/install.sh`, then `grok --version` when the binary is there.
 - `ubuntu-grok-bot.sh` — Grok Bot desktop `.deb` from the stable release feed, then `apt` installs that file.
 - `ubuntu-edge.sh` — Microsoft Edge.
@@ -96,7 +96,7 @@ The other `ubuntu-*.sh` scripts are the same kind of one-off install. Read a scr
 
 ### Debian
 
-- `debian-grok-build.sh` — Grok Build desktop app, same apt repo as Ubuntu. The package name is `cursor`.
+- `debian-grok-build.sh` — Grok Build desktop app, same apt repo and self-heal as Ubuntu. The package name is `cursor`.
 - `debian-grok-build-agent.sh` — Grok Build CLI, same installer as Ubuntu.
 - `debian-edge.sh` — Microsoft Edge.
 - `debian-vscode.sh` — Visual Studio Code.
@@ -143,7 +143,8 @@ The old wrapper names were removed. They no longer run anything. Use the Grok Bu
 
 These stay because they are still the real names, not the product title:
 
-- Apt package `cursor`, keyring `/etc/apt/keyrings/cursor.gpg`, and source list `/etc/apt/sources.list.d/cursor.list`.
+- Apt package `cursor`, vendor keyring `/usr/share/keyrings/anysphere.gpg`, and Deb822 source `/etc/apt/sources.list.d/cursor.sources` (falls back to `cursor.list` when `apt modernize-sources` is missing). Older scripts used `/etc/apt/keyrings/cursor.gpg` + `cursor.list`; mixing those with the vendor paths makes apt report `Conflicting values set for option Signed-By`.
+- `ubuntu-grok-build.sh` and `debian-grok-build.sh` self-heal on every run: they remove duplicate `downloads.cursor.com/aptrepo` entries (including `cursor-apparmor.*`), drop stale keyrings under `/etc/apt/keyrings` and `trusted.gpg.d`, refresh `anysphere.gpg`, then write one matching source before `apt-get update`.
 - The apt and dnf URLs under `https://downloads.cursor.com/`, and the key `https://downloads.cursor.com/keys/anysphere.asc`.
 - The dnf repo id `[cursor]` and `name=Cursor` in `/etc/yum.repos.d/cursor.repo`. That block is copied from the Grok Build install doc.
 - Grok Bot's feed host `api2.cursor.sh` and its downloads under `downloads.cursor.com`. `fedora-grok-bot.sh` uses `https://downloads.cursor.com/yumrepo/grok-bot`.
