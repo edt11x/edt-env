@@ -380,8 +380,6 @@ sudo npm install -g canvas || true
 echo "=================================================="
 # Prefer uv or a venv for Python packages; avoid system pip on OS-managed Python.
 set +e
-sudo apt install -y wic
-sudo apt install -y kas
 
 snap list | grep hello-world
 if [ $? != 0 ]

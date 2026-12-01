@@ -155,7 +155,6 @@ if install_post_2004_packages "$PKG_VERSION_ID"; then
         docker-clean \
         exfatprogs \
         git-filter-repo \
-        kas \
         mesa-utils-bin \
         python3-full \
         shfmt \

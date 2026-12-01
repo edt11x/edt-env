@@ -143,7 +143,5 @@ zlib1g \
 zlib1g-dev \
 
 # Prefer uv or a venv for Python packages; avoid system pip on OS-managed Python.
-sudo apt install -y wic
-sudo apt install -y kas
 sudo snap refresh || true
 exit 0

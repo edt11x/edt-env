@@ -114,7 +114,6 @@ iperf3 \
 iproute2 \
 iputils-ping \
 iwyu \
-kas \
 keepassxc \
 kpartx \
 ldap-utils \
