@@ -29,15 +29,15 @@ Public signing keys and one apt source snippet sit beside them:
 - `librewolf.gpg` and `librewolf.sources` (LibreWolf apt source for bullseye, amd64)
 - `Ungoogled_Chromium_Release.key`
 
-## Grok, Grok Build, and the old Cursor names
+## Grok, Grok Bot, and Grok Build
 
-On 30 Nov 2026, Cursor the coding app was renamed Grok Build. Grok (the chat assistant), Grok Bot, and Grok Build are different products. See [Cursor is now Grok Build](https://grok.com/news/cursor-is-now-grok-build).
+On 30 Nov 2026 the coding app was renamed Grok Build. Grok (the chat assistant), Grok Bot, and Grok Build are different products. See the rename announcement: <https://grok.com/news/cursor-is-now-grok-build>.
 
 Grok, the chat assistant, has no official Ubuntu package. The download page offers it on the web, iOS, and Android. There is no `ubuntu-grok.sh`. Do not point that name at another product.
 
 `ubuntu-grok-bot.sh` installs Grok Bot, which does have an official Linux `.deb`. `fedora-grok-bot.sh` already installs that same app from its dnf repo.
 
-`ubuntu-grok-build.sh` installs the Grok Build desktop app. `ubuntu-grok-build-agent.sh` installs the Grok Build CLI. Debian and Fedora have matching scripts. The old `*-cursor.sh` and `*-cursor-agent.sh` names are wrappers; each one prints a deprecation line and runs the new script. See [Deprecated names](#deprecated-names).
+`ubuntu-grok-build.sh` installs the Grok Build desktop app. `ubuntu-grok-build-agent.sh` installs the Grok Build CLI. Debian and Fedora have matching scripts. The old `*-cursor.sh` and `*-cursor-agent.sh` names were removed. See [Removed names](#removed-names).
 
 ## How to use them on Ubuntu
 
@@ -128,16 +128,16 @@ The other `ubuntu-*.sh` scripts are the same kind of one-off install. Read a scr
 - `obsidian-user-flatpak.sh` — Obsidian from Flathub for the current user, then launches it.
 - `update_certs.sh` — Re-download the public signing keys checked into this repo (Edge, Chrome, Beyond Compare, Dropbox, LibreWolf).
 
-### Deprecated names
+### Removed names
 
-These print a one-line deprecation notice on stderr, then `exec` the new script. Arguments are passed through.
+The old wrapper names were removed. They no longer run anything. Use the Grok Build scripts.
 
-- `ubuntu-cursor.sh` — runs `ubuntu-grok-build.sh`
-- `ubuntu-cursor-agent.sh` — runs `ubuntu-grok-build-agent.sh`
-- `debian-cursor.sh` — runs `debian-grok-build.sh`
-- `debian-cursor-agent.sh` — runs `debian-grok-build-agent.sh`
-- `fedora-cursor.sh` — runs `fedora-grok-build.sh`
-- `fedora-cursor-agent.sh` — runs `fedora-grok-build-agent.sh`
+- `ubuntu-cursor.sh` — removed; use `ubuntu-grok-build.sh`
+- `ubuntu-cursor-agent.sh` — removed; use `ubuntu-grok-build-agent.sh`
+- `debian-cursor.sh` — removed; use `debian-grok-build.sh`
+- `debian-cursor-agent.sh` — removed; use `debian-grok-build-agent.sh`
+- `fedora-cursor.sh` — removed; use `fedora-grok-build.sh`
+- `fedora-cursor-agent.sh` — removed; use `fedora-grok-build-agent.sh`
 
 ## Names that still say Cursor
 

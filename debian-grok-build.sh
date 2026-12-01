@@ -1,6 +1,6 @@
 #!/bin/bash
-# Install the Grok Build desktop app (formerly Cursor).
-# The apt package, keyring file, and repository URL still use the Cursor names.
+# Install the Grok Build desktop app.
+# The apt package, keyring file, and repository URL still use the vendor filenames.
 # https://docs.grok.com/build/agents-window/get-started/quickstart
 
 # Add the Grok Build GPG key

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# Install the Grok Build desktop app (formerly Cursor).
+# Install the Grok Build desktop app.
 # The repo file below is the vendor's, including name=Cursor and the cursor package.
 # https://docs.grok.com/build/agents-window/get-started/quickstart
 

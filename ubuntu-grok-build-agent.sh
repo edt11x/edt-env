@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# Grok Build CLI: the unified Grok CLI and Cursor CLI (the `grok` and `agent` commands).
+# Grok Build CLI: the unified CLI (the `grok` and `agent` commands).
 # https://docs.grok.com/build/whats-new
 curl -fsSL https://x.ai/cli/unified/install.sh | bash
 
