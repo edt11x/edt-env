@@ -407,10 +407,15 @@ echo " "
 echo "=================================================="
 echo "Try to install Google Chrome"
 echo "=================================================="
-wget -q -O - https://dl-ssl.google.com/linux/linux_signing_key.pub | sudo apt-key add -
-if ! grep -rq 'dl.google.com' /etc/apt/sources.list /etc/apt/sources.list.d/ 2>/dev/null; then
-    echo "deb [arch=amd64] http://dl.google.com/linux/chrome/deb/ stable main" | sudo tee /etc/apt/sources.list.d/google-chrome.list > /dev/null
-fi
+# Official Google Linux package signing key:
+# https://www.google.com/linuxrepositories/
+# https://dl.google.com/linux/linux_signing_key.pub
+sudo install -m 0755 -d /usr/share/keyrings
+# Google's documented apt trust path (replaces deprecated apt-key)
+wget -q -O - https://dl.google.com/linux/linux_signing_key.pub | sudo tee /etc/apt/trusted.gpg.d/google.asc >/dev/null
+# Scoped keyring matching Chrome's signed-by path
+wget -q -O - https://dl.google.com/linux/linux_signing_key.pub | gpg --dearmor | sudo tee /usr/share/keyrings/google-chrome.gpg >/dev/null
+echo "deb [arch=amd64 signed-by=/usr/share/keyrings/google-chrome.gpg] https://dl.google.com/linux/chrome/deb/ stable main" | sudo tee /etc/apt/sources.list.d/google-chrome.list > /dev/null
 sudo apt update
 sudo apt install -y google-chrome-stable
 echo " "

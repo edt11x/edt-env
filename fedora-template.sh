@@ -25,7 +25,11 @@ fi
 sudo dnf upgrade -y --refresh --best --skip-unavailable
 sudo dnf config-manager addrepo --from-repofile=https://packages.microsoft.com/yumrepos/edge/config.repo --overwrite
 sudo rpm --import https://packages.microsoft.com/keys/microsoft.asc || sudo rpm --import ./microsoft.asc
-sudo rpm --import https://dl-ssl.google.com/linux/linux_signing_key.pub || sudo rpm --import ./linux_signing_key.pub
+# Official Google Linux package signing key:
+# https://www.google.com/linuxrepositories/
+# rpm silently fails when importing new subkeys onto an existing key.
+sudo rpm -e gpg-pubkey-7fac5991-* gpg-pubkey-d38b4796-* 2>/dev/null || true
+sudo rpm --import https://dl.google.com/linux/linux_signing_key.pub || sudo rpm --import ./linux_signing_key.pub
 sudo rpm --import https://www.scootersoftware.com/RPM-GPG-KEY-scootersoftware || sudo rpm --import ./RPM-GPG-KEY-scootersoftware
 sudo rpm --import https://linux.dropbox.com/fedora/rpm-public-key.asc || sudo rpm --import ./rpm-public-key.asc
 sudo dnf update --refresh

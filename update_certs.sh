@@ -7,8 +7,9 @@ echo "Attempt to update certificate for Microsoft Edge"
 wget -q https://packages.microsoft.com/keys/microsoft.asc
 
 echo "Attempt to update certificate for Google Chrome"
+# Official URL: https://www.google.com/linuxrepositories/
 /bin/rm -f linux_signing_key.pub
-wget -q https://dl-ssl.google.com/linux/linux_signing_key.pub
+wget -q https://dl.google.com/linux/linux_signing_key.pub
 
 echo "Attempt to update certificate for Beyond Compare"
 /bin/rm -f RPM-GPG-KEY-scootersoftware
