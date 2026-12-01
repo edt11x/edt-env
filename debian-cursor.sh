@@ -1,10 +1,7 @@
-#!/bin/bash
-# Add Cursor's GPG key
-curl -fsSL https://downloads.cursor.com/keys/anysphere.asc | gpg --dearmor | sudo tee /etc/apt/keyrings/cursor.gpg > /dev/null
-
-# Add the Cursor repository
-echo "deb [arch=amd64,arm64 signed-by=/etc/apt/keyrings/cursor.gpg] https://downloads.cursor.com/aptrepo stable main" | sudo tee /etc/apt/sources.list.d/cursor.list > /dev/null
-
-# Update and install
-sudo apt update
-sudo apt install -y cursor
+#!/usr/bin/env bash
+set -euo pipefail
+# Deprecated name. Cursor is now Grok Build. This runs debian-grok-build.sh.
+echo "debian-cursor.sh is deprecated. Cursor is now Grok Build; running debian-grok-build.sh." >&2
+script_dir=$(dirname -- "$0")
+script_dir=$(unset CDPATH; cd -- "$script_dir" && pwd)
+exec "$script_dir/debian-grok-build.sh" "$@"

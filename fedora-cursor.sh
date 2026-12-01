@@ -1,15 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
-
-# Add Cursor's repository
-sudo tee /etc/yum.repos.d/cursor.repo << 'EOF'
-[cursor]
-name=Cursor
-baseurl=https://downloads.cursor.com/yumrepo
-enabled=1
-gpgcheck=1
-gpgkey=https://downloads.cursor.com/keys/anysphere.asc
-EOF
-
-# Install Cursor
-sudo dnf install -y cursor
+# Deprecated name. Cursor is now Grok Build. This runs fedora-grok-build.sh.
+echo "fedora-cursor.sh is deprecated. Cursor is now Grok Build; running fedora-grok-build.sh." >&2
+script_dir=$(dirname -- "$0")
+script_dir=$(unset CDPATH; cd -- "$script_dir" && pwd)
+exec "$script_dir/fedora-grok-build.sh" "$@"
