@@ -58,13 +58,7 @@ echo "Other package managers"
 echo "=================================================="
 echo "Trying npm"
 echo "=================================================="
-echo "=================================================="
-echo "Trying pip"
-echo "=================================================="
-set +x
-echo "pip for wic and kas may fail due to Python being controlled by the OS"
-set +e
-
+# Prefer uv or a venv for Python packages; avoid system pip on OS-managed Python.
 set +e
 echo " "
 echo " "

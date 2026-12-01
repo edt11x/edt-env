@@ -219,6 +219,7 @@ mtd-utils \
 mosh \
 mtr \
 net-tools \
+npm \
 openvpn \
 p7zip-full \
 par2 \
@@ -377,13 +378,10 @@ sudo npm install -g npm || true
 sudo npm install -g snyk || true
 sudo npm install -g canvas || true
 echo "=================================================="
-echo "Trying pip"
-echo "=================================================="
-set +x
-echo "pip for wic and kas may fail due to Python being controlled by the OS"
+# Prefer uv or a venv for Python packages; avoid system pip on OS-managed Python.
 set +e
-sudo apt install -y wic || pip install wic
-sudo apt install -y kas || pip install kas
+sudo apt install -y wic
+sudo apt install -y kas
 
 snap list | grep hello-world
 if [ $? != 0 ]

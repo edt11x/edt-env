@@ -1,0 +1,12 @@
+# Local / editor
+*~
+*.swp
+*.swo
+.DS_Store
+.vscode/
+.idea/
+
+# Tool caches (do not commit)
+.snyk/
+.shellcheckrc.bak
+*.log

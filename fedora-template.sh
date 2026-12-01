@@ -82,8 +82,7 @@ sudo dnf makecache
 echo "=================================================="
 echo "Other package managers"
 echo "=================================================="
-echo "Trying pip"
-pip install wic kas anthropic
+# Prefer uv or a venv for Python packages (wic, kas, anthropic); avoid system pip.
 
 mkdir -p "$HOME/.tmux"
 echo "Done."
