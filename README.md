@@ -92,6 +92,7 @@ The other `ubuntu-*.sh` scripts are the same kind of one-off install. Read a scr
 - `ubuntu-flatpak.sh` — Replaces distro Flatpak with the flatpak/development PPA.
 - `ubuntu-obsidian-snap.sh` — Obsidian snap, classic confinement.
 - `ubuntu-ollama.sh` — Ollama, then pulls and runs `llama3.1:8b`.
+- `ubuntu-nvidia.sh` — Detects NVIDIA VGA/3D GPUs (`lspci`, vendor `10de`), installs the Ubuntu-recommended proprietary driver via `ubuntu-drivers`, blacklists nouveau, and notes Secure Boot / MOK enrollment. No GPU → exits without changes.
 - `ubuntu-xrdp.sh` — Xfce and xrdp.
 
 ### Debian
