@@ -300,6 +300,7 @@ flatpak \
 ffmpeg \
 rpm \
 rpmlint \
+libfontconfig1-dev \
 
 if [ $? = 0 ]
 then
